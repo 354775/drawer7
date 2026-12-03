@@ -1,0 +1,9 @@
+/*
+  单文件站点，HTML 里有 5 MB 内联脚本，重复访问没必要每次回源校验。
+  10 分钟内直接用缓存；超过就正常校验（ETag 没变会走 304）。
+*/
+/index.html
+  Cache-Control: public, max-age=600, must-revalidate
+
+/
+  Cache-Control: public, max-age=600, must-revalidate
